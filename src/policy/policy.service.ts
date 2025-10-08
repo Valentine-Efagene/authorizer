@@ -37,6 +37,18 @@ export class PolicyService {
     return await this.policyRepo.save(policy);
   }
 
+  async findOne(id: number): Promise<Policy | null> {
+    const policy = this.policyRepo.findOne({
+      where: { id },
+    });
+
+    if (!policy) {
+      throw new NotFoundException(`${Policy.name} with ID ${id} not found`);
+    }
+
+    return policy;
+  }
+
   /**
    * Updates an existing policy by ID.
    */
@@ -113,5 +125,9 @@ export class PolicyService {
         );
       }
     }
+  }
+
+  async remove(id: number): Promise<void> {
+    await this.policyRepo.delete(id);
   }
 }

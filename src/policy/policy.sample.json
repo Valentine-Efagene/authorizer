@@ -1,0 +1,231 @@
+{
+    "admin": {
+        "users": [
+            "create:any",
+            "read:any",
+            "update:any",
+            "delete:any"
+        ],
+        "agents": [
+            "create:any",
+            "read:any",
+            "update:any",
+            "delete:any"
+        ],
+        "developers": [
+            "create:any",
+            "read:any",
+            "update:any",
+            "delete:any"
+        ],
+        "pmbs": [
+            "create:any",
+            "read:any",
+            "update:any",
+            "delete:any"
+        ],
+        "applications": [
+            "read:any",
+            "update:any"
+        ],
+        "webhook_logs": [
+            "read:any"
+        ],
+        "commissions": [
+            "read:any"
+        ],
+        "orders": [
+            "read:any",
+            "update:any"
+        ]
+    },
+    "developer": {
+        "developer_directors": [
+            "create:own",
+            "read:own",
+            "update:own"
+        ],
+        "developer_documents": [
+            "create:own",
+            "read:own",
+            "update:own"
+        ],
+        "proposed_developments": [
+            "create:own",
+            "read:own",
+            "update:own"
+        ],
+        "properties": [
+            "read:any"
+        ],
+        "applications": [
+            "read:any"
+        ]
+    },
+    "mortgage_operator": {
+        "new_mortgage_applications": [
+            "read:any",
+            "update:any"
+        ],
+        "new_mortgage_applicants": [
+            "read:any",
+            "update:any"
+        ],
+        "new_mortgage_documents": [
+            "read:any",
+            "update:any"
+        ],
+        "new_mortgage_status_logs": [
+            "create:any",
+            "read:any"
+        ],
+        "bank_statements": [
+            "read:any"
+        ],
+        "users": [
+            "read:any"
+        ]
+    },
+    "sales": {
+        "applications": [
+            "read:any"
+        ],
+        "properties": [
+            "read:any"
+        ],
+        "commissions": [
+            "read:own",
+            "update:own"
+        ],
+        "saved_properties": [
+            "create:own",
+            "read:own",
+            "delete:own"
+        ]
+    },
+    "user": {
+        "users": [
+            "read:own",
+            "update:own"
+        ],
+        "applications": [
+            "create:own",
+            "read:own"
+        ],
+        "saved_properties": [
+            "create:own",
+            "read:own",
+            "delete:own"
+        ],
+        "otps": [
+            "create:own"
+        ]
+    },
+    "legal": {
+        "licensing_documents": [
+            "read:any",
+            "update:any"
+        ],
+        "licensing_info": [
+            "read:any",
+            "update:any"
+        ],
+        "developer_documents": [
+            "read:any"
+        ]
+    },
+    "agent": {
+        "agents": [
+            "read:own",
+            "update:own"
+        ],
+        "applications": [
+            "create:own",
+            "read:own"
+        ],
+        "agent_pocs": [
+            "read:own",
+            "update:own"
+        ]
+    },
+    "pmb": {
+        "pmbs": [
+            "read:own",
+            "update:own"
+        ],
+        "applications": [
+            "read:any"
+        ],
+        "mortgage_operator": [
+            "read:any"
+        ]
+    },
+    "mofi_admin": {
+        "developers": [
+            "read:any",
+            "update:any"
+        ],
+        "pmbs": [
+            "read:any",
+            "update:any"
+        ],
+        "applications": [
+            "read:any",
+            "update:any"
+        ]
+    },
+    "project_manager": {
+        "properties": [
+            "read:any",
+            "update:any"
+        ],
+        "property_buildings": [
+            "read:any",
+            "update:any"
+        ],
+        "property_milestones": [
+            "read:any",
+            "update:any"
+        ],
+        "inspections": [
+            "read:any",
+            "update:any"
+        ]
+    },
+    "finance": {
+        "orders": [
+            "read:any",
+            "update:any"
+        ],
+        "prod_transactions": [
+            "read:any"
+        ],
+        "prod_wallets": [
+            "read:any",
+            "update:any"
+        ],
+        "commissions": [
+            "read:any",
+            "update:any"
+        ]
+    },
+    "super_admin": {
+        "*": [
+            "create:any",
+            "read:any",
+            "update:any",
+            "delete:any"
+        ]
+    },
+    "support": {
+        "users": [
+            "read:any"
+        ],
+        "failed_login_attempts": [
+            "read:any"
+        ],
+        "device_endpoints": [
+            "read:any"
+        ]
+    }
+}
