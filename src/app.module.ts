@@ -18,6 +18,8 @@ const envModule = ConfigModule.forRoot({
     DB_PORT: Joi.number().port().default(3306),
     DB_USERNAME: Joi.string(),
     // DB_PASSWORD: ,
+    SWAGGER_USER: Joi.string(),
+    SWAGGER_PASSWORD: Joi.string(),
   }),
   envFilePath: '.env',
   isGlobal: true,

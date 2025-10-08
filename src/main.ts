@@ -9,8 +9,7 @@ async function bootstrap() {
   app.enableCors();
   app.useGlobalPipes(
     new ValidationPipe({
-      whitelist: false,
-      transform: false,
+      transform: true,
     }),
   );
   app.useGlobalFilters(new QueryFailedFilter());
