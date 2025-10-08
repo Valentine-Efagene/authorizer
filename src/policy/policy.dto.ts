@@ -1,11 +1,7 @@
 import {
   IsBoolean,
-  IsJSON,
-  IsNotEmpty,
-  IsObject,
   IsOptional,
   IsString,
-  ValidateNested,
 } from 'class-validator';
 import { PartialType } from '@nestjs/mapped-types';
 import { IsValidGrants } from './IsValidGrants';
@@ -20,7 +16,7 @@ export class CreatePolicyDto {
 
   @IsOptional()
   @IsString()
-  updatedBy?: string;
+  updatedBy?: number;
 }
 
 

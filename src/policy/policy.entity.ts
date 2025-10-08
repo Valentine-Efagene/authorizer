@@ -1,3 +1,4 @@
+import { User } from '../user/user.entity';
 import {
   Entity,
   PrimaryGeneratedColumn,
@@ -5,6 +6,8 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
   VersionColumn,
+  JoinColumn,
+  ManyToOne,
 } from 'typeorm';
 
 @Entity({ name: 'policies' })
@@ -28,9 +31,17 @@ export class Policy {
   @VersionColumn()
   version: number;
 
-  // Who last modified this policy (for audit)
-  @Column({ nullable: true })
-  updatedBy: string;
+  // The user who last updated this policy
+  @ManyToOne(() => User, {
+    onDelete: 'SET NULL',
+    onUpdate: 'CASCADE',
+  })
+  @JoinColumn({ name: 'user_id' })
+  user?: User;
+
+  // Optional explicit FK reference (for quick queries)
+  @Column({ name: 'user_id', nullable: true, comment: 'Who last updated' })
+  userId?: number;
 
   // When this policy was created or updated
   @CreateDateColumn()

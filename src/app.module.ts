@@ -24,21 +24,30 @@ const envModule = ConfigModule.forRoot({
 });
 
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
 import { TypeOrmModule, TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { AppService } from './app.service';
 import { UserModule } from './user/user.module';
 import { options } from './data-source';
 import { AppController } from './app.controller';
 import { AccessLoggerMiddleware } from './middleware/AccessLoggerMiddleware';
+import { PolicyModule } from './policy/policy.module';
+import { UserRepository } from './user/user.repository';
+import { RolesGuard } from '@qshelter/nest-auth';
 
 @Module({
   imports: [
     envModule,
     TypeOrmModule.forRoot(options as TypeOrmModuleOptions),
     UserModule,
+    PolicyModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    UserRepository,
+    { provide: APP_GUARD, useClass: RolesGuard },
+  ],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
