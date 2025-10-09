@@ -33,15 +33,16 @@ import { UserModule } from './user/user.module';
 import { options } from './data-source';
 import { AppController } from './app.controller';
 import { AccessLoggerMiddleware } from './middleware/AccessLoggerMiddleware';
-import { PolicyModule } from './policy/policy.module';
 import { AuthModule, RolesGuard } from '@qshelter/nest-auth';
+import { RolePolicyModule } from './role-policy/role-policy.module';
 
 @Module({
   imports: [
     envModule,
     TypeOrmModule.forRoot(options as TypeOrmModuleOptions),
     UserModule,
-    PolicyModule,
+    // PolicyModule,
+    RolePolicyModule,
     AuthModule,
   ],
   controllers: [AppController],

@@ -3,6 +3,7 @@ import { User } from './user/user.entity';
 import { DataSource, DataSourceOptions } from 'typeorm';
 import { CustomNamingStrategy } from './helpers/CustomNamingStrategy';
 import { Policy } from './policy/policy.entity';
+import { RolePolicy } from './role-policy/role-policy.entity';
 
 if (process.env.NODE_ENV !== 'test') {
     dotenv.config();
@@ -20,7 +21,8 @@ export const options = {
     database: process.env.DB_NAME,
     entities: [
         User,
-        Policy,
+        // Policy,
+        RolePolicy,
     ],
     dropSchema: process.env.NODE_ENV?.includes("test") && IS_NOT_PRODUCTION_DB,
     synchronize: IS_NOT_PRODUCTION_DB,
