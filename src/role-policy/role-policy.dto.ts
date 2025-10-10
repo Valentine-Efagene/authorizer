@@ -117,20 +117,22 @@ export class CreateRolePolicyDto {
     @ApiProperty({
         example: `
         {
-    "Version": "2025-10-08",
-    "Statement": [
-      {
-        "Effect": "Allow",
-        "Action": ["GET:/mortgages", "POST:/applications"],
-        "Resource": "*"
-      },
-      {
-        "Effect": "Deny",
-        "Action": ["DELETE:/users/*"],
-        "Resource": "*"
-      }
-    ]
-  }`
+  version: '1',
+  statements: [
+    {
+      effect: 'Allow',
+      resources: [
+        { path: '/users', methods: ['GET', 'POST'] },
+        { path: '/users/:id', methods: ['GET', 'PATCH'] },
+      ],
+    },
+    {
+      effect: 'Deny',
+      resources: [{ path: '/admin/*', methods: ['DELETE'] }],
+    },
+  ],
+}
+    `
     })
     @IsObject()
     @ValidateNested()
