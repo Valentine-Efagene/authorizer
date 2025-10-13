@@ -10,7 +10,7 @@ if (process.env.NODE_ENV !== 'test') {
 }
 
 
-const IS_NOT_PRODUCTION_DB = process.env.DB_HOST == '127.0.0.1'
+const IS_NOT_PRODUCTION_DB = process.env.DB_HOST == '127.0.0.1' || process.env.DB_HOST == "authorizerstackstack-auroraserverlessdbf5657036-sl8xthj6wfkg.cluster-c7ugg08684bq.us-east-1.rds.amazonaws.com"
 
 export const options = {
     type: 'mysql',
